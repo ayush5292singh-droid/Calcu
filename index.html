@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Simple Graph Calculator</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{
+font-family:Arial;
+text-align:center;
+background:#f4f4f4;
+}
+input,button{
+padding:10px;
+margin:10px;
+font-size:16px;
+}
+canvas{
+max-width:700px;
+margin:auto;
+}
+</style>
+</head>
+<body>
+
+<h2>Simple Graph Calculator</h2>
+
+<input id="equation" placeholder="Example: x*x or Math.sin(x)">
+<button onclick="drawGraph()">Draw</button>
+
+<canvas id="graph"></canvas>
+
+<script>
+let chart;
+
+function drawGraph(){
+let eq=document.getElementById("equation").value;
+let x=[];
+let y=[];
+
+for(let i=-10;i<=10;i+=0.5){
+x.push(i);
+try{
+y.push(eval(eq));
+}catch{
+y.push(null);
+}
+}
+
+if(chart) chart.destroy();
+
+chart=new Chart(document.getElementById("graph"),{
+type:"line",
+data:{
+labels:x,
+datasets:[{
+label:eq,
+data:y,
+borderWidth:2,
+fill:false
+}]
+}
+});
+}
+</script>
+
+</body>
+</html>
